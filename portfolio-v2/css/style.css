@@ -318,20 +318,134 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .stat-value { font-family: var(--font-display); font-size: clamp(1.2rem, 2.1vw, 1.65rem); font-weight: 600; color: var(--text-primary); line-height: 1.25; }
 .stat-label { font-size: 0.88rem; color: var(--text-tertiary); margin-top: 0.35rem; }
 
+
 /* --------------------------------- About --------------------------------- */
-.about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(2.5rem, 6vw, 4.5rem); align-items: start; }
-.about-copy p { margin-bottom: 1.1rem; font-size: 1.02rem; }
-.about-copy p:last-child { margin-bottom: 0; }
-.enjoy-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1.25rem; margin-top: 0.5rem; }
-.enjoy-list li { display: flex; align-items: baseline; gap: 0.6rem; font-size: 0.94rem; color: var(--text-secondary); }
-.enjoy-list li::before { content: "→"; color: var(--accent); font-family: var(--font-mono); flex-shrink: 0; }
-.about-panel {
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
-  padding: 1.75rem;
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
 }
-.about-panel h3 { font-size: 0.95rem; color: var(--text-tertiary); font-weight: 500; margin-bottom: 1.1rem; font-family: var(--font-body); }
-.about-photo { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; margin-bottom: 1.25rem; border: 1px solid var(--border-strong); }
-.about-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.about-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.1rem;
+}
+
+.about-copy p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.about-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.about-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  width: 100%;
+  max-width: 520px;
+  justify-self: end;
+}
+
+.about-photo {
+  height: 220px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border-strong);
+  background: #a9a9ab;
+}
+
+.about-photo picture,
+.about-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.about-photo img {
+  object-fit: contain;
+  object-position: center center;
+}
+
+.about-profile {
+  margin-bottom: 1rem;
+}
+
+.about-profile h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.about-profile p {
+  color: var(--accent-strong);
+  font-size: 0.9rem;
+}
+
+.about-panel h3 {
+  font-size: 0.95rem;
+  color: var(--text-tertiary);
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-body);
+}
+
+.enjoy-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem 1rem;
+  margin-top: 0.5rem;
+}
+
+.enjoy-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.enjoy-list li::before {
+  content: "→";
+  color: var(--accent);
+  font-family: var(--font-mono);
+  flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .about-panel {
+    order: -1;
+    justify-self: center;
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 620px) {
+  .enjoy-list {
+    grid-template-columns: 1fr;
+  }
+
+  .about-photo {
+    height: 240px;
+  }
+}
+
 
 /* --------------------------------- Skills --------------------------------- */
 .skills-tabs { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 2.25rem; }
@@ -563,7 +677,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 /* ================================ Responsive ================================ */
 @media (max-width: 1024px) {
   .about-grid { grid-template-columns: 1fr; }
-  .about-panel { order: -1; }
+  .about-panel { order: -1; justify-self: center; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .skills-panel.is-active { grid-template-columns: repeat(2, 1fr); }
   .project-card.is-featured { grid-column: span 2; }
