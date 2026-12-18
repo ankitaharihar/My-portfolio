@@ -4,10 +4,7 @@
  * All editable portfolio content lives here so the site can be updated
  * without touching markup, styles, or logic.
  *
- * NOTE FOR ANKITA:
- * Search this file for "TODO" to find every placeholder that still
- * needs a real value (resume file, live demo links, certificates,
- * repo URLs that couldn't be verified automatically).
+ * To update the site, edit the values below and push to GitHub.
  * ------------------------------------------------------------------
  */
 
@@ -17,16 +14,20 @@ const PORTFOLIO_DATA = {
     shortName: "Ani",
     role: "Computer Science Engineer",
     tagline: "Software Developer · AI/ML Enthusiast",
-    email: "ankitaharihar81email@example.com", // TODO: replace with the email you want publicly listed
+    email: "ankitaharihar81@gmail.com",
     github: "https://github.com/ankitaharihar",
     linkedin: "https://www.linkedin.com/in/ankita-harihar/",
-    resumePath: "assets/resume/Ankita Harihar AIML.pdf", // TODO: add your resume PDF at this path
+    resumePath: "assets/resume/Ankita-Harihar-Resume.pdf",
+    // Web3Forms access key for the contact form (free: https://web3forms.com).
+    // It is safe to keep this public. While it is empty, the form opens the
+    // visitor's email app with the message pre-filled instead.
+    web3formsKey: "",
     location: "Pune, Maharashtra, India",
     status: "Open to Software / AI Opportunities",
   },
 
   quickStats: [
-    { value: "5+", label: "Projects built" },
+    { value: "6+", label: "Projects built" },
     { value: "10+", label: "Technologies used" },
     { value: "AI + Full Stack", label: "Primary focus" },
     { value: "2026", label: "CSE graduate" },
@@ -122,6 +123,8 @@ const PORTFOLIO_DATA = {
   projects: [
     {
       id: "rag-chatbot",
+      cover: "assets/images/cover-rag",
+      accent: "#7c9cff",
       name: "Multi-PDF RAG Chatbot",
       tagline: "Chat with your documents, with sources cited.",
       description:
@@ -162,46 +165,54 @@ const PORTFOLIO_DATA = {
         "Chunking documents in a way that keeps enough context for accurate retrieval, without sending irrelevant text to the LLM, took several rounds of tuning.",
       learned:
         "How a full RAG pipeline fits together end to end — from raw PDFs to embeddings to grounded, source-aware answers — and how much retrieval quality determines the quality of the final response.",
-      github: null, // TODO: add the GitHub repo URL for this project
-      demo: null, // TODO: add a live demo URL if this project is deployed
+      github: "https://github.com/ankitaharihar/RAG-PDF-Chatbot",
+      demo: null,
       image: null,
       featured: true,
     },
     {
       id: "repoinsight",
+      cover: "assets/images/cover-repoinsight",
+      accent: "#f0b429",
       name: "RepoInsight",
-      tagline: "GitHub Profile Intelligence, at a glance.",
+      tagline: "Understand any GitHub repo in minutes.",
       description:
-        "A full-stack platform that analyzes public GitHub profiles and repositories, surfacing languages, commit activity, and developer insights using the GitHub API.",
+        "Paste any public GitHub repo and get a step-by-step guide to run it: setup commands, environment variables, a project map and what the repo is missing. An AI explains the steps, but every command is first checked against the repo's real files. Also includes a GitHub profile dashboard.",
       problem:
-        "A raw GitHub profile page doesn't make it easy to see patterns in someone's activity — most-used languages, commit habits, or repository health — at a glance.",
+        "Many READMEs don't say how to actually run the project, and plain LLM answers invent commands and settings that don't exist.",
       solution:
-        "Built a web app that queries the GitHub API and turns the raw data into readable, structured insights about a profile's repositories, languages and activity.",
+        "Code extracts verified facts from the repo's own files (package.json, requirements.txt, .env.example, Dockerfile, Makefile); the LLM only explains those facts, and its output is validated against them before it is shown.",
       howItWorks: [
-        "User enters a GitHub username or repository.",
-        "The app calls the GitHub API for profile, repo and commit data.",
-        "Data is processed and grouped into languages and activity metrics.",
-        "Results are rendered as clear, structured insights in the UI.",
+        "Fetches repo info, file tree and README with 4 GitHub API calls.",
+        "Extracts facts with code (no AI): run scripts, dependencies, env variable names, Docker and Makefile targets — each tied to its source file.",
+        "Shows a facts-only quick guide in about 2 seconds.",
+        "An LLM (via OpenRouter) writes a friendly explanation from those facts only.",
+        "Validation marks unsupported commands as unverified and removes invented env variables or folders; if the AI fails, the facts-only guide stays.",
+        "Finished guides are cached per commit for 24 hours in MongoDB.",
       ],
-      architecture: [],
+      architecture: ["Repo link", "GitHub API", "Fact extraction", "LLM explain", "Validate", "Cache (MongoDB)"],
       features: [
-        "Repository and language breakdown",
-        "Commit and developer activity overview",
-        "GitHub API integration",
-        "Serverless functions for data fetching",
+        "Repo Guide: copyable setup steps with source file for each step",
+        "Environment variables explained, never their values",
+        "Hallucination guard: unverified commands are flagged",
+        "Evaluated on 18 real repos: 18/18 correct run, install and env facts",
+        "87 automated tests",
+        "Profile dashboard with languages, activity and skill radar",
       ],
-      tech: ["JavaScript", "GitHub API", "Serverless Functions", "Netlify"],
+      tech: ["React", "Node.js", "Express", "MongoDB", "OpenRouter", "GitHub API"],
       challenges:
-        "Working within GitHub API rate limits while keeping the analysis responsive for larger profiles.",
+        "Stopping the LLM from inventing commands. Building an eval set of 18 real repos exposed 9 extraction bugs; fixing them took accuracy from 9/18 to 18/18.",
       learned:
-        "How to design around third-party API constraints and turn raw API data into something genuinely readable.",
+        "Let code decide the facts and let the AI only explain them, and measure accuracy with evals instead of trusting a few manual tries.",
       github: "https://github.com/ankitaharihar/RepoInsight",
       demo: "https://repoinsight-analysis.netlify.app/",
       image: null,
-      featured: false,
+      featured: true,
     },
     {
       id: "trackmate-ai",
+      cover: "assets/images/cover-trackmate",
+      accent: "#4ecb8d",
       name: "TrackMate AI",
       tagline: "AI-powered parcel tracking, end to end.",
       description:
@@ -226,13 +237,14 @@ const PORTFOLIO_DATA = {
         "Designing a clean API contract between the FastAPI backend and the typed React frontend.",
       learned:
         "Practical experience structuring a typed full-stack application end to end, from database schema to dashboard.",
-      github: null, // TODO: add the GitHub repo URL for this project
-      demo: null, // TODO: add a live demo URL if this project is deployed
+      github: "https://github.com/ankitaharihar/trackmate-ai",
+      demo: null,
       image: null,
       featured: false,
     },
     {
       id: "satark-vision",
+      accent: "#3f7dff",
       name: "Satark Vision",
       tagline: "Winner — Smart Cops Hackathon 2025.",
       description:
@@ -261,19 +273,95 @@ const PORTFOLIO_DATA = {
         "Combining several independent signals (SSL, WHOIS, DNS) into a single, understandable risk score without false confidence.",
       learned:
         "How real phishing detection tools reason about domain trust signals, and how to package that logic across multiple front-ends (web, extension, bot).",
-      github: null, // TODO: add the GitHub repo URL for this project
-      demo: null, // TODO: add a live demo URL if this project is deployed
+      github: "https://github.com/ankitaharihar/Satark_visionbot",
+      demo: null,
       image: "assets/images/satark-vision-web",
       secondaryImage: "assets/images/satark-vision-bot",
       award: "1st Prize — Smart Cops Hackathon 2025",
       featured: true,
+    },
+    {
+      id: "ai-lead-agent",
+      cover: "assets/images/cover-lead-agent",
+      accent: "#f2735c",
+      name: "AI Lead Management Agent",
+      tagline: "Every lead scored and answered within seconds.",
+      description:
+        "A serverless AI agent for small businesses: it captures leads from a Google Form, scores them Hot / Warm / Cold with Gemini, emails each customer a personalized reply, alerts the owner and sends a 9 AM daily digest. Zero hosting cost.",
+      problem:
+        "Small businesses lose leads because replies come too late and the owner can't tell which enquiries are serious.",
+      solution:
+        "An Apps Script agent triggered on every form submission: Gemini classifies the lead and writes the reply, the Google Sheet acts as a lightweight CRM, and Gmail handles alerts and the daily summary.",
+      howItWorks: [
+        "Customer submits the enquiry Google Form.",
+        "An onFormSubmit trigger saves the lead to the Leads sheet.",
+        "Gemini scores the lead (Hot / Warm / Cold) using defined criteria and few-shot examples.",
+        "Gemini writes a personalized reply, which is emailed to the customer immediately.",
+        "The owner gets an alert with the lead, its priority and the reply sent.",
+        "A daily 9 AM trigger emails a digest of leads still marked New.",
+      ],
+      architecture: ["Google Form", "Apps Script trigger", "Gemini API", "Google Sheet", "Gmail"],
+      features: [
+        "Instant lead capture into a Sheet CRM",
+        "AI lead scoring with few-shot examples",
+        "AI-written personalized auto-replies",
+        "Owner alerts and daily digest",
+        "Serverless, zero hosting cost",
+      ],
+      tech: ["Google Apps Script", "Gemini API", "Google Sheets", "Google Forms", "Gmail"],
+      challenges:
+        "Getting consistent Hot / Warm / Cold labels from the LLM, solved with clear criteria and few-shot examples in the prompt.",
+      learned:
+        "How to build a useful AI agent end to end on free tools, with triggers, prompts and email flows that run without a server.",
+      github: "https://github.com/ankitaharihar/ai-lead-agent",
+      demo: null,
+      image: null,
+      featured: false,
+    },
+    {
+      id: "lantern-isles",
+      cover: "assets/images/cover-lantern",
+      accent: "#ffb27a",
+      name: "Lantern Isles",
+      tagline: "A calm puzzle game, published and playable.",
+      description:
+        "A relaxing puzzle game I designed and shipped, published publicly on itch.io with a trailer.",
+      problem:
+        "Wanted to take a small game from idea to a real public release, not just a local prototype.",
+      solution:
+        "Built a calm puzzle game and published it on itch.io so anyone can play it in the browser.",
+      howItWorks: [],
+      architecture: [],
+      features: ["Calm puzzle gameplay", "Published on itch.io", "Trailer on YouTube"],
+      tech: ["Game development", "itch.io"],
+      challenges: "",
+      learned: "Shipping means more than code: store page, trailer, and getting it in front of players.",
+      github: null,
+      demo: "https://ani9.itch.io/lantern-isles",
+      demoLabel: "Play on itch.io",
+      image: null,
+      featured: false,
+    },
+  ],
+
+  experience: [
+    {
+      role: "Software Developer Intern",
+      company: "Developer.Dev",
+      period: "Aug 2025 – Oct 2025",
+      points: [
+        "Built backend modules and REST APIs using Python and SQL.",
+        "Implemented JWT authentication and role-based access control.",
+        "Improved API performance through SQL query optimization.",
+        "Integrated frontend and backend services; worked on debugging and testing.",
+      ],
     },
   ],
 
   journey: [
     { year: "2023", title: "Computer science foundations", text: "Built a base in programming and core CS fundamentals." },
     { year: "2024", title: "Web development", text: "Learned web development and strengthened programming skills." },
-    { year: "2025", title: "Full-stack development", text: "Built full-stack projects and won 1st prize at Smart Cops Hackathon 2025." },
+    { year: "2025", title: "Full-stack development", text: "Software Developer Intern at Developer.Dev, built full-stack projects and won 1st prize at Smart Cops Hackathon 2025." },
     { year: "2026", title: "AI / Generative AI", text: "Focused on Generative AI, RAG and advanced projects; graduated with a B.Tech in CSE." },
   ],
 
@@ -298,25 +386,39 @@ const PORTFOLIO_DATA = {
   // Example:
   // { name: "Certified Something", issuer: "Platform Name", year: "2026", url: "https://..." }
   certifications: [
-    // TODO: add your real certifications here. Leave empty to keep the
-    // section hidden until you do — it will not render fake entries.
+    { name: "Oracle Cloud Infrastructure Foundations Associate", issuer: "Oracle" },
+    { name: "AI/ML for Geodata Analysis", issuer: "Google Cloud Skills Boost" },
+    { name: "Introduction to Programming Using Python", issuer: "Great Learning" },
+    { name: "Building Effective Human-Agent Teams (beta)", issuer: "Anthropic · Claude Academy", year: "2026" },
   ],
 
   github: {
     profile: "https://github.com/ankitaharihar",
-    bio: "Final year CSE student · Backend & Full Stack Dev · Open to SDE roles",
+    bio: "B.Tech CSE graduate (2026) · AI Engineer & Backend Developer · Open to AI, backend and full-stack roles",
     pinned: [
       {
         name: "RepoInsight",
-        description: "GitHub profile & repository analysis platform.",
+        description: "Repo Guide: verified, AI-explained setup steps for any GitHub repo.",
         url: "https://github.com/ankitaharihar/RepoInsight",
-        tech: ["JavaScript", "GitHub API"],
+        tech: ["React", "Node.js", "MongoDB"],
       },
       {
-        name: "Developer-roadmap",
-        description: "Curated developer roadmap links and resources.",
-        url: "https://github.com/ankitaharihar/Developer-roadmap",
-        tech: ["Markdown"],
+        name: "RAG-PDF-Chatbot",
+        description: "Chat with multiple PDFs, with cited sources.",
+        url: "https://github.com/ankitaharihar/RAG-PDF-Chatbot",
+        tech: ["Python", "LangChain", "ChromaDB"],
+      },
+      {
+        name: "Satark_visionbot",
+        description: "Phishing URL detection bot. 1st prize, Smart Cops Hackathon 2025.",
+        url: "https://github.com/ankitaharihar/Satark_visionbot",
+        tech: ["Python", "Telegram Bot API"],
+      },
+      {
+        name: "ai-lead-agent",
+        description: "Serverless AI agent that scores and replies to leads.",
+        url: "https://github.com/ankitaharihar/ai-lead-agent",
+        tech: ["Apps Script", "Gemini"],
       },
     ],
   },

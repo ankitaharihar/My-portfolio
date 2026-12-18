@@ -726,3 +726,96 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .hero-cta { flex-direction: column; align-items: stretch; }
   .hero-cta .btn { width: 100%; }
 }
+
+/* Experience card + contact form honeypot */
+.experience-card { margin-top: 1.5rem; }
+.experience-card .kicker { display: inline-block; margin-bottom: 0.5rem; }
+.experience-points { margin: 0.75rem 0 0; padding-left: 1.1rem; color: var(--text-secondary); }
+.experience-points li { margin-bottom: 0.35rem; }
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* ======================= Skills logo loop (React Bits LogoLoop, vanilla port) ======================= */
+.skills-loops { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; margin-bottom: 2.75rem; }
+.logoloop {
+  --logoloop-gap: 28px;
+  --logoloop-logoHeight: 22px;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  overflow: clip;
+  padding: 6px 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.logoloop[data-draggable] { cursor: grab; touch-action: pan-y pinch-zoom; }
+.logoloop[data-dragging], .logoloop[data-dragging] * { cursor: grabbing; }
+.logoloop__track { display: flex; width: max-content; will-change: transform; user-select: none; -webkit-user-select: none; }
+.logoloop__list { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
+.logoloop__item { flex: 0 0 auto; margin-right: var(--logoloop-gap); line-height: 1; }
+.logoloop[data-intro] .logoloop__item { opacity: 0; }
+.logoloop:not([data-intro]) .logoloop__item { animation: logoloop-in 0.6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 35ms); }
+@keyframes logoloop-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.logoloop__content {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.92rem; font-weight: 500; white-space: nowrap;
+  transition: color .3s ease, border-color .3s ease, background .3s ease, transform .3s cubic-bezier(.4,0,.2,1);
+}
+.logoloop__content svg { width: var(--logoloop-logoHeight); height: var(--logoloop-logoHeight); fill: currentColor; flex: none; }
+.logoloop__item:hover .logoloop__content { transform: translateY(-2px); border-color: var(--border-strong); color: var(--text-primary); }
+.logoloop__item[data-color]:hover .logoloop__content { color: var(--logoloop-item-color); border-color: color-mix(in srgb, var(--logoloop-item-color) 45%, transparent); }
+.logoloop__content.is-concept { font-family: var(--font-mono); font-size: 0.82rem; padding: 0.5rem 0.9rem; background: transparent; }
+.logoloop__content.is-concept::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: .8; }
+
+/* ======================= Projects (React Bits ChromaGrid, vanilla port) ======================= */
+.chroma-grid {
+  --chroma-x: -9999px; --chroma-y: -9999px; --chroma-power: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 1.25rem;
+}
+.chroma-card {
+  position: relative; display: flex; flex-direction: column; gap: 0.9rem;
+  padding: 10px; min-width: 0;
+  border-radius: 20px;
+  background: linear-gradient(180deg, var(--surface-hover) 0%, var(--surface) 100%);
+  box-shadow: 0 10px 30px -18px rgba(0,0,0,.8);
+  overflow: hidden; isolation: isolate;
+  transition: transform .3s ease;
+}
+.chroma-card:hover { transform: translateY(-3px); }
+.chroma-wash, .chroma-color, .chroma-card-glow {
+  -webkit-mask-image: radial-gradient(circle var(--chroma-r) at calc(var(--chroma-x) - var(--chroma-ox, 0px)) calc(var(--chroma-y) - var(--chroma-oy, 0px)), var(--chroma-stops));
+  mask-image: radial-gradient(circle var(--chroma-r) at calc(var(--chroma-x) - var(--chroma-ox, 0px)) calc(var(--chroma-y) - var(--chroma-oy, 0px)), var(--chroma-stops));
+}
+.chroma-wash {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(130% 70% at 50% 100%, var(--chroma-accent), transparent 72%);
+  opacity: calc(var(--chroma-glow) * var(--chroma-power) * 0.45);
+}
+.chroma-media {
+  position: relative; z-index: 1; aspect-ratio: 3 / 2;
+  border-radius: 12px; overflow: hidden; background: var(--bg-elevated);
+}
+.chroma-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
+.chroma-mono { filter: grayscale(var(--chroma-gray)) brightness(calc(1 - var(--chroma-dim))); }
+.chroma-color { opacity: var(--chroma-power); }
+.chroma-media-rim { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); pointer-events: none; }
+.chroma-card-rim, .chroma-card-glow { position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; }
+.chroma-card-rim { box-shadow: inset 0 0 0 1px var(--border), inset 0 1px 0 rgba(255,255,255,.06); }
+.chroma-card-glow { box-shadow: inset 0 0 0 1px var(--chroma-accent), inset 0 0 18px -8px var(--chroma-accent); opacity: calc(var(--chroma-border) * var(--chroma-power)); }
+/* touch screens: full colour, no spotlight */
+.chroma-grid[data-static] .chroma-color { opacity: 1; -webkit-mask-image: none; mask-image: none; }
+.chroma-grid[data-static] .chroma-wash, .chroma-grid[data-static] .chroma-card-glow { display: none; }
+
+.chroma-info { position: relative; z-index: 3; display: flex; flex-direction: column; gap: 0.55rem; padding: 0.2rem 0.6rem 0.6rem; flex: 1; }
+.chroma-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; color: var(--text-primary); margin: 0; }
+.chroma-subtitle { font-size: 0.92rem; color: var(--text-secondary); margin: 0; line-height: 1.5; }
+.chroma-info .tag-row { margin-top: 0.15rem; }
+.chroma-info .project-actions { margin-top: auto; padding-top: 0.6rem; }
+.chroma-info .project-award { align-self: flex-start; }

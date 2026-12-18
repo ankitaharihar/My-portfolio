@@ -82,7 +82,7 @@
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.58c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.68H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.27 2.38 4.27 5.47v6.27ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
             LinkedIn
           </a>
-          <a href="mailto:your.email@example.com" id="heroEmail">
+          <a href="mailto:ankitaharihar81@gmail.com" id="heroEmail">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 5h18v14H3z"/><path d="m3 6 9 7 9-7"/></svg>
             Email
           </a>
@@ -125,7 +125,10 @@
         </div>
         <div class="about-panel reveal">
           <div class="about-photo">
-            <img src="assets/images/id.jpeg.png" alt="Portrait of Ankita Harihar" width="3072" height="3585" loading="lazy" />
+            <picture>
+              <source srcset="assets/images/ankita.webp" type="image/webp" />
+              <img src="assets/images/ankita.jpg" alt="Portrait of Ankita Harihar" width="720" height="840" loading="lazy" />
+            </picture>
           </div>
           <div class="about-profile">
             <h3 id="about-profile-name">Ankita Harihar</h3>
@@ -151,8 +154,9 @@
       <div class="section-head reveal">
         <span class="kicker">Skills</span>
         <h2>What I build with.</h2>
-        <p>Grouped by area, not a wall of logos — with a short note wherever the tool has a specific job in what I build.</p>
+        <p>The tools I use every day and the concepts behind them. Hover to slow down, drag to scroll — and pick an area below for what each tool does in my projects.</p>
       </div>
+      <div class="skills-loops reveal" id="skillsLoops"></div>
       <div class="skills-tabs reveal" id="skillsTabs" role="tablist" aria-label="Skill categories"></div>
       <div id="skillsPanels"></div>
     </div>
@@ -164,9 +168,9 @@
       <div class="section-head reveal">
         <span class="kicker">Projects</span>
         <h2>Featured projects.</h2>
-        <p>A few of the applications I've built — from an AI document assistant to a phishing detection system. Each one shows the real problem, how it was solved, and the stack behind it.</p>
+        <p>A few of the things I've built — from an AI document assistant and a verified repo guide to a phishing detection system. Each one shows the real problem, how it was solved, and the stack behind it.</p>
       </div>
-      <div class="projects-grid" id="projectsGrid"></div>
+      <div id="projectsGrid" class="reveal"></div>
     </div>
   </section>
 
@@ -178,6 +182,8 @@
         <h2>Development journey.</h2>
       </div>
       <div class="timeline reveal" id="journeyTimeline"></div>
+
+      <div id="experienceWrap"></div>
 
       <div class="education-card reveal" id="educationCard"></div>
     </div>
@@ -238,6 +244,7 @@
       </div>
 
       <form class="form-grid reveal" id="contactForm" novalidate>
+        <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <div class="form-field">
           <label for="name">Name</label>
           <input type="text" id="name" name="name" autocomplete="name" required />
@@ -254,7 +261,7 @@
           <span class="form-error" id="messageError" aria-live="polite"></span>
         </div>
         <button type="submit" class="btn btn-primary">Send message</button>
-        <p class="form-note">This form isn't wired to an email service yet, so messages aren't actually delivered — reach me directly at the email above until that's connected.</p>
+        <p class="form-note" id="formNote">Your message comes straight to my inbox. I usually reply within a day or two.</p>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -268,7 +275,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="#home" class="logo">Ani<span class="dot">.</span></a>
-        <p>Computer Science Engineer · Software Developer · AI/ML Enthusiast</p>
+        <p>B.Tech CSE (2026) · AI Engineer · Backend &amp; Full-Stack Developer</p>
       </div>
       <nav class="footer-nav" aria-label="Footer">
         <a href="#about">About</a>
@@ -285,7 +292,7 @@
         <a class="icon-link" href="https://www.linkedin.com/in/ankita-harihar/" target="_blank" rel="noopener" aria-label="LinkedIn">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.58c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.68H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.27 2.38 4.27 5.47v6.27ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
         </a>
-        <a class="icon-link" href="mailto:your.email@example.com" aria-label="Email" id="footerEmail">>
+        <a class="icon-link" href="mailto:ankitaharihar81@gmail.com" aria-label="Email" id="footerEmail">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 5h18v14H3z"/><path d="m3 6 9 7 9-7"/></svg>
         </a>
       </div>
@@ -315,6 +322,8 @@
 </noscript>
 
 <script src="js/data.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/components.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

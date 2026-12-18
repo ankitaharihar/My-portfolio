@@ -163,33 +163,41 @@
     });
   })();
 
-  /* ------------------------------ Projects ------------------------------ */
-  function projectMedia(project) {
-    if (project.image) {
-      return `
-        <div class="project-media">
-          <picture>
-            <source srcset="${project.image}.webp" type="image/webp" />
-            <img src="${project.image}.jpg" alt="${project.name} interface screenshot" loading="lazy" width="1200" height="675" />
-          </picture>
-        </div>`;
-    }
-    const flow = (project.architecture && project.architecture.length ? project.architecture : project.tech).slice(0, 5);
-    return `
-      <div class="project-media is-placeholder" aria-hidden="true">
-        <span class="media-glyph">${project.name.slice(0, 2).toUpperCase()}</span>
-        <div class="media-flow">
-          ${flow.map((s) => `<span class="media-chip">${s}</span>`).join('<span class="media-sep">/</span>')}
-        </div>
-      </div>`;
-  }
+  /* ------------------------------ Skills logo loops ------------------------------ */
+  (function renderSkillLoops() {
+    const wrap = $("#skillsLoops");
+    if (!wrap || typeof LogoLoop !== "function") return;
+    const icons = typeof SKILL_ICONS === "object" ? SKILL_ICONS : {};
+    const seen = new Set();
+    const all = [];
+    data.skills.forEach((g) => g.items.forEach((it) => {
+      if (!seen.has(it.name)) { seen.add(it.name); all.push(it.name); }
+    }));
+    const tools = all.filter((n) => icons[n]).map((n) => ({ name: n, icon: icons[n], hoverColor: icons[n].color }));
+    const concepts = all.filter((n) => !icons[n]).map((n) => ({ name: n }));
 
+    const renderItem = (item) => {
+      const node = el("span", "logoloop__content" + (item.icon ? "" : " is-concept"));
+      node.title = item.name;
+      node.innerHTML = item.icon
+        ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${item.icon.path}"/></svg><span>${item.name}</span>`
+        : `<span>${item.name}</span>`;
+      return node;
+    };
+    const row1 = el("div");
+    const row2 = el("div");
+    wrap.append(row1, row2);
+    LogoLoop(row1, tools, { speed: 45, direction: "left", ariaLabel: "Languages, frameworks and tools", renderItem });
+    LogoLoop(row2, concepts, { speed: 35, direction: "right", ariaLabel: "AI and engineering concepts", renderItem });
+  })();
+
+  /* ------------------------------ Projects ------------------------------ */
   function linkButtons(project) {
     const gh = project.github
       ? `<a href="${project.github}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">GitHub</a>`
-      : `<button class="btn btn-outline btn-sm" disabled title="Repo link coming soon">GitHub</button>`;
+      : "";
     const demo = project.demo
-      ? `<a href="${project.demo}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Live demo</a>`
+      ? `<a href="${project.demo}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">${project.demoLabel || "Live demo"}</a>`
       : "";
     const cs = `<button class="btn btn-primary btn-sm project-case-btn" data-project="${project.id}">View case study</button>`;
     return `${cs}${gh}${demo}`;
@@ -198,28 +206,34 @@
   (function renderProjects() {
     const grid = $("#projectsGrid");
     data.projects.forEach((p) => {
-      const card = el("article", "project-card" + (p.featured ? " is-featured" : ""));
+      const img = p.cover || p.image;
+      const pic = (cls, alt) => `
+        <picture>
+          <source srcset="${img}.webp" type="image/webp" />
+          <img class="${cls}" src="${img}.jpg" alt="${alt}" loading="lazy" width="1200" height="800" />
+        </picture>`;
+      const card = el("article", "chroma-card");
+      card.setAttribute("data-chroma-area", "");
+      card.style.setProperty("--chroma-accent", p.accent || "#f0b429");
       card.innerHTML = `
-        ${projectMedia(p)}
-        <div class="project-body">
+        <span class="chroma-wash" aria-hidden="true"></span>
+        <div class="chroma-media" data-chroma-area="">
+          ${pic("chroma-mono", `${p.name} preview`)}
+          ${pic("chroma-color", "").replace("<img ", '<img aria-hidden="true" ')}
+          <span class="chroma-media-rim" aria-hidden="true"></span>
+        </div>
+        <div class="chroma-info">
           ${p.award ? `<span class="project-award">${p.award}</span>` : ""}
-          <h3 class="project-title">${p.name}</h3>
-          <p class="project-tagline">${p.tagline}</p>
-          <p class="project-desc">${p.description}</p>
-          <div class="pss-row">
-            <div class="pss-item"><span class="k">Problem</span><span class="v">${p.problem}</span></div>
-            <div class="pss-item"><span class="k">Solution</span><span class="v">${p.solution}</span></div>
-            <div class="pss-item"><span class="k">Tech</span><span class="v">${p.tech.slice(0, 3).join(", ")}${p.tech.length > 3 ? "…" : ""}</span></div>
-          </div>
-          <div class="tag-row">${p.tech.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
+          <h3 class="chroma-title">${p.name}</h3>
+          <p class="chroma-subtitle">${p.tagline}</p>
+          <div class="tag-row">${p.tech.slice(0, 4).map((t) => `<span class="tag">${t}</span>`).join("")}</div>
           <div class="project-actions">${linkButtons(p)}</div>
-        </div>`;
+        </div>
+        <span class="chroma-card-rim" aria-hidden="true"></span>
+        <span class="chroma-card-glow" aria-hidden="true"></span>`;
       grid.appendChild(card);
     });
-
-    $$(".project-case-btn").forEach((btn) => {
-      btn.addEventListener("click", () => openProjectModal(btn.dataset.project));
-    });
+    if (typeof ChromaGrid === "function") ChromaGrid(grid, { radius: 320 });
   })();
 
   /* ------------------------------ Project modal ------------------------------ */
@@ -321,7 +335,7 @@
   modalClose.addEventListener("click", closeProjectModal);
   overlay.addEventListener("click", (e) => { if (e.target === overlay) closeProjectModal(); });
 
-  // re-bind case study buttons created after modal wiring (delegation is simpler)
+  // one delegated listener opens every "View case study" button
   document.addEventListener("click", (e) => {
     const btn = e.target.closest(".project-case-btn");
     if (btn) openProjectModal(btn.dataset.project);
@@ -340,6 +354,19 @@
           <p>${item.text}</p>
         </div>`;
       wrap.appendChild(row);
+    });
+
+    const expWrap = $("#experienceWrap");
+    (data.experience || []).forEach((x) => {
+      const card = el("div", "education-card experience-card reveal");
+      card.innerHTML = `
+        <div>
+          <span class="kicker">Experience</span>
+          <h3>${x.role} · ${x.company}</h3>
+          <p class="school">${x.period}</p>
+          <ul class="experience-points">${x.points.map((pt) => `<li>${pt}</li>`).join("")}</ul>
+        </div>`;
+      expWrap.appendChild(card);
     });
 
     const ed = data.education;
@@ -423,7 +450,7 @@
     });
   })();
 
-  /* ------------------------------ Contact form (client-side only) ------------------------------ */
+  /* ------------------------------ Contact form (Web3Forms, mailto fallback) ------------------------------ */
   (function contactForm() {
     const form = $("#contactForm");
     const status = $("#formStatus");
@@ -452,9 +479,44 @@
 
       if (!valid) return;
 
-      status.textContent = "Thanks — this form doesn't send messages yet, so please email me directly for now.";
-      status.classList.add("success");
-      form.reset();
+      if (form.botcheck && form.botcheck.checked) return; // spam bot
+
+      const key = data.profile.web3formsKey;
+      if (!key) {
+        // No form service configured: open the visitor's email app instead.
+        const subject = encodeURIComponent(`Portfolio message from ${name}`);
+        const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+        window.location.href = `mailto:${data.profile.email}?subject=${subject}&body=${body}`;
+        status.textContent = "Opening your email app… If nothing opens, email me at " + data.profile.email;
+        status.classList.add("success");
+        return;
+      }
+
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      status.textContent = "Sending…";
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: key,
+          subject: `Portfolio message from ${name}`,
+          from_name: "Portfolio contact form",
+          name, email, message,
+        }),
+      })
+        .then((r) => r.json())
+        .then((res) => {
+          if (!res.success) throw new Error(res.message || "Failed");
+          status.textContent = "Thanks! Your message was sent. I'll reply soon.";
+          status.className = "form-status success";
+          form.reset();
+        })
+        .catch(() => {
+          status.textContent = "Sorry, that didn't go through. Please email me at " + data.profile.email;
+          status.className = "form-status error";
+        })
+        .finally(() => { btn.disabled = false; });
     });
   })();
 
