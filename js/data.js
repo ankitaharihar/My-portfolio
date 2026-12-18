@@ -21,7 +21,7 @@ const PORTFOLIO_DATA = {
     // Web3Forms access key for the contact form (free: https://web3forms.com).
     // It is safe to keep this public. While it is empty, the form opens the
     // visitor's email app with the message pre-filled instead.
-    web3formsKey: "",
+    web3formsKey: "8c578d7b-e412-494c-9f8d-160bf24cbc37",
     location: "Pune, Maharashtra, India",
     status: "Open to Software / AI Opportunities",
   },

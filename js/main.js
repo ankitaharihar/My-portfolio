@@ -502,6 +502,7 @@
           access_key: key,
           subject: `Portfolio message from ${name}`,
           from_name: "Portfolio contact form",
+          replyto: email, // "Reply" in Gmail goes straight to the visitor
           name, email, message,
         }),
       })
