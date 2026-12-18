@@ -819,3 +819,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .chroma-info .tag-row { margin-top: 0.15rem; }
 .chroma-info .project-actions { margin-top: auto; padding-top: 0.6rem; }
 .chroma-info .project-award { align-self: flex-start; }
+
+/* Toast (email copied) */
+.toast {
+  position: fixed; left: 50%; bottom: 1.5rem; z-index: 200;
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  max-width: min(92vw, 440px);
+  padding: 0.85rem 1.1rem; border-radius: 12px;
+  background: var(--surface-hover); border: 1px solid var(--border-strong);
+  color: var(--text-primary); font-size: 0.92rem; line-height: 1.5;
+  box-shadow: 0 18px 40px -16px rgba(0,0,0,.8);
+  transition: opacity .25s ease, transform .25s ease;
+}
+.toast.is-visible { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.toast span { color: var(--text-secondary); }
+.toast a { color: var(--accent); }

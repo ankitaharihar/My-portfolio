@@ -122,55 +122,6 @@ const PORTFOLIO_DATA = {
 
   projects: [
     {
-      id: "rag-chatbot",
-      cover: "assets/images/cover-rag",
-      accent: "#7c9cff",
-      name: "Multi-PDF RAG Chatbot",
-      tagline: "Chat with your documents, with sources cited.",
-      description:
-        "An AI-powered document intelligence app that lets users upload multiple PDFs, retrieve relevant passages with vector search, and hold a conversation with an LLM that answers from the uploaded content.",
-      problem:
-        "Reading through several long PDFs to find one answer is slow, and generic chatbots can't reason over a person's own documents.",
-      solution:
-        "Built a retrieval-augmented generation pipeline: documents are parsed, chunked, embedded and stored in a vector database, so the chatbot answers questions grounded in the uploaded files instead of guessing.",
-      howItWorks: [
-        "User uploads one or more PDFs into a personal document library.",
-        "Each PDF is parsed and split into overlapping text chunks.",
-        "Chunks are embedded and stored in ChromaDB for semantic search.",
-        "A retriever pulls the most relevant chunks for each question.",
-        "An LLM (via OpenRouter) generates an answer grounded in those chunks.",
-        "Responses are returned with source references and kept in conversation history.",
-      ],
-      architecture: [
-        "PDF Upload",
-        "Text Extraction",
-        "Chunking",
-        "Embeddings",
-        "ChromaDB",
-        "Retriever",
-        "LLM",
-        "Response + Sources",
-      ],
-      features: [
-        "Multi-PDF upload and personal document library",
-        "Vector search over document chunks",
-        "Retrieval-augmented generation",
-        "Source-aware responses",
-        "Persistent chat history",
-        "User authentication",
-        "Conversation memory",
-      ],
-      tech: ["Python", "LangChain", "ChromaDB", "OpenRouter", "SQLite", "Streamlit", "bcrypt"],
-      challenges:
-        "Chunking documents in a way that keeps enough context for accurate retrieval, without sending irrelevant text to the LLM, took several rounds of tuning.",
-      learned:
-        "How a full RAG pipeline fits together end to end — from raw PDFs to embeddings to grounded, source-aware answers — and how much retrieval quality determines the quality of the final response.",
-      github: "https://github.com/ankitaharihar/RAG-PDF-Chatbot",
-      demo: null,
-      image: null,
-      featured: true,
-    },
-    {
       id: "repoinsight",
       cover: "assets/images/cover-repoinsight",
       accent: "#f0b429",
@@ -206,78 +157,98 @@ const PORTFOLIO_DATA = {
         "Let code decide the facts and let the AI only explain them, and measure accuracy with evals instead of trusting a few manual tries.",
       github: "https://github.com/ankitaharihar/RepoInsight",
       demo: "https://repoinsight-analysis.netlify.app/",
-      image: null,
+      image: "assets/images/cover-repoinsight",
       featured: true,
     },
     {
-      id: "trackmate-ai",
-      cover: "assets/images/cover-trackmate",
-      accent: "#4ecb8d",
-      name: "TrackMate AI",
-      tagline: "AI-powered parcel tracking, end to end.",
-      description:
-        "An AI-powered parcel tracking platform with a FastAPI backend, PostgreSQL database, and a React + TypeScript dashboard for monitoring shipments.",
-      problem:
-        "Tracking parcels across a system usually means stitching together data from multiple places with no clear, unified dashboard.",
-      solution:
-        "Built a backend API to manage tracking data in PostgreSQL, paired with a typed React dashboard so shipment status is easy to monitor in one place.",
-      howItWorks: [
-        "Backend exposes REST endpoints built with FastAPI.",
-        "Tracking data is persisted in PostgreSQL.",
-        "A React + TypeScript dashboard consumes the API to display shipment status.",
-      ],
-      architecture: [],
-      features: [
-        "REST API for parcel tracking data",
-        "PostgreSQL data persistence",
-        "React + TypeScript dashboard",
-      ],
-      tech: ["FastAPI", "PostgreSQL", "React", "TypeScript"],
-      challenges:
-        "Designing a clean API contract between the FastAPI backend and the typed React frontend.",
-      learned:
-        "Practical experience structuring a typed full-stack application end to end, from database schema to dashboard.",
-      github: "https://github.com/ankitaharihar/trackmate-ai",
-      demo: null,
-      image: null,
-      featured: false,
-    },
-    {
       id: "satark-vision",
+      cover: "assets/images/cover-satark",
       accent: "#3f7dff",
       name: "Satark Vision",
-      tagline: "Winner — Smart Cops Hackathon 2025.",
+      tagline: "Send a link, get a phishing verdict with the reasons.",
       description:
-        "A phishing URL detection solution with a Telegram bot, browser extension, and web interface, analyzing SSL certificates, WHOIS records, and DNS configuration to flag suspicious links.",
+        "A Telegram bot that checks any link for phishing. It combines a locally served BERT model, URL heuristics, SSL and domain-age checks, and VirusTotal threat intelligence into one risk score with clear reasons.",
       problem:
-        "Phishing links are difficult for most people to spot by eye, especially when a URL looks nearly identical to a trusted domain.",
+        "Phishing links look almost identical to trusted ones, and blocklists miss brand-new scam domains because nobody has reported them yet.",
       solution:
-        "Built a scanner that inspects SSL, WHOIS and DNS signals for a given URL and returns a clear risk assessment, available through a web interface, browser extension and a Telegram bot.",
+        "Combine several independent signals: an ML model that reads the URL itself, rule-based heuristics, SSL and domain-age checks, and VirusTotal. A new scam domain with 0/97 VirusTotal flags was still caught by the BERT model (95.6%) and marked suspicious.",
       howItWorks: [
-        "User submits a URL through the web app, browser extension, or Telegram bot.",
-        "The system checks the SSL certificate status for the domain.",
-        "WHOIS data is retrieved to assess domain registration details.",
-        "DNS records (MX, SPF, DMARC) are analyzed for red flags.",
-        "A combined risk score and recommendation is returned to the user.",
+        "User sends a URL to @Satark_visionbot on Telegram.",
+        "A locally served BERT model classifies the URL as phishing or safe.",
+        "Heuristics check suspicious keywords and top-level domains.",
+        "SSL certificate and domain age are checked.",
+        "VirusTotal adds threat intelligence from known reports.",
+        "All signals are combined into a risk score, verdict, reasons and a recommendation.",
       ],
-      architecture: [],
+      architecture: ["URL", "BERT model", "Heuristics", "SSL + domain age", "VirusTotal", "Risk score"],
       features: [
-        "SSL certificate analysis",
-        "WHOIS domain lookup",
-        "DNS security record checks (MX, SPF, DMARC)",
-        "Risk scoring with clear recommendations",
-        "Telegram bot, browser extension and web interface",
+        "Local BERT phishing classifier",
+        "VirusTotal threat intelligence",
+        "SSL and domain-age checks",
+        "Explains every verdict with reasons",
+        "SAFE / SUSPICIOUS / PHISHING verdicts with a risk score",
+        "12 passing tests",
       ],
-      tech: ["Python", "SSL Analysis", "WHOIS", "DNS Analysis", "Telegram Bot API"],
+      tech: ["Python", "BERT", "Transformers", "VirusTotal API", "Telegram Bot API"],
       challenges:
-        "Combining several independent signals (SSL, WHOIS, DNS) into a single, understandable risk score without false confidence.",
+        "Blocklists alone miss new scam domains, and an ML model alone can be overconfident; weighting several signals into one score gave verdicts that are both accurate and explainable.",
       learned:
-        "How real phishing detection tools reason about domain trust signals, and how to package that logic across multiple front-ends (web, extension, bot).",
+        "Why real security tools layer ML with rules and threat intel, and how to serve a transformer model locally behind a bot.",
       github: "https://github.com/ankitaharihar/Satark_visionbot",
-      demo: null,
-      image: "assets/images/satark-vision-web",
-      secondaryImage: "assets/images/satark-vision-bot",
+      demo: "https://t.me/Satark_visionbot",
+      demoLabel: "Try the bot",
+      image: "assets/images/cover-satark",
+      secondaryImage: "assets/images/satark-vision-web",
       award: "1st Prize — Smart Cops Hackathon 2025",
+      featured: true,
+    },
+    {
+      id: "rag-chatbot",
+      cover: "assets/images/cover-rag",
+      accent: "#7c9cff",
+      name: "Multi-PDF RAG Chatbot",
+      tagline: "Chat with your documents, with sources cited.",
+      description:
+        "A full-stack RAG app (React + FastAPI) where users upload multiple PDFs and chat with them. Answers come from the user's own documents through vector search, with page citations, per-user libraries and chat history.",
+      problem:
+        "Reading through several long PDFs to find one answer is slow, and generic chatbots can't reason over a person's own documents.",
+      solution:
+        "Built a retrieval-augmented generation pipeline: documents are parsed, chunked, embedded and stored in a vector database, so the chatbot answers questions grounded in the uploaded files instead of guessing.",
+      howItWorks: [
+        "User uploads one or more PDFs into a personal document library.",
+        "Each PDF is parsed and split into overlapping text chunks.",
+        "Chunks are embedded and stored in ChromaDB for semantic search.",
+        "A retriever pulls the most relevant chunks for each question.",
+        "An LLM (via OpenRouter) generates an answer grounded in those chunks.",
+        "Responses are returned with source references and kept in conversation history.",
+      ],
+      architecture: [
+        "PDF Upload",
+        "Text Extraction",
+        "Chunking",
+        "Embeddings",
+        "ChromaDB",
+        "Retriever",
+        "LLM",
+        "Response + Sources",
+      ],
+      features: [
+        "Multi-PDF upload and personal document library",
+        "Vector search over document chunks",
+        "Retrieval-augmented generation",
+        "Source-aware responses",
+        "Persistent chat history",
+        "JWT login plus Google OAuth",
+        "Conversation memory",
+      ],
+      tech: ["Python", "FastAPI", "React", "LangChain", "ChromaDB", "HuggingFace", "OpenRouter", "JWT"],
+      challenges:
+        "Chunking documents in a way that keeps enough context for accurate retrieval, without sending irrelevant text to the LLM, took several rounds of tuning.",
+      learned:
+        "How a full RAG pipeline fits together end to end — from raw PDFs to embeddings to grounded, source-aware answers — and how much retrieval quality determines the quality of the final response.",
+      github: "https://github.com/ankitaharihar/RAG-PDF-Chatbot",
+      demo: null,
+      image: null,
       featured: true,
     },
     {
@@ -314,6 +285,39 @@ const PORTFOLIO_DATA = {
       learned:
         "How to build a useful AI agent end to end on free tools, with triggers, prompts and email flows that run without a server.",
       github: "https://github.com/ankitaharihar/ai-lead-agent",
+      demo: null,
+      image: "assets/images/cover-lead-agent",
+      featured: false,
+    },
+    {
+      id: "trackmate-ai",
+      cover: "assets/images/cover-trackmate",
+      accent: "#4ecb8d",
+      name: "TrackMate AI",
+      tagline: "AI-powered parcel tracking, end to end.",
+      description:
+        "An AI-powered parcel tracking platform with a FastAPI backend, PostgreSQL database, and a React + TypeScript dashboard for monitoring shipments.",
+      problem:
+        "Tracking parcels across a system usually means stitching together data from multiple places with no clear, unified dashboard.",
+      solution:
+        "Built a backend API to manage tracking data in PostgreSQL, paired with a typed React dashboard so shipment status is easy to monitor in one place.",
+      howItWorks: [
+        "Backend exposes REST endpoints built with FastAPI.",
+        "Tracking data is persisted in PostgreSQL.",
+        "A React + TypeScript dashboard consumes the API to display shipment status.",
+      ],
+      architecture: [],
+      features: [
+        "REST API for parcel tracking data",
+        "PostgreSQL data persistence",
+        "React + TypeScript dashboard",
+      ],
+      tech: ["FastAPI", "PostgreSQL", "React", "TypeScript"],
+      challenges:
+        "Designing a clean API contract between the FastAPI backend and the typed React frontend.",
+      learned:
+        "Practical experience structuring a typed full-stack application end to end, from database schema to dashboard.",
+      github: "https://github.com/ankitaharihar/trackmate-ai",
       demo: null,
       image: null,
       featured: false,

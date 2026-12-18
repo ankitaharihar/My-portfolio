@@ -521,5 +521,38 @@
     });
   })();
 
+  /* ------------------------------ Email links: copy + toast ------------------------------ */
+  // mailto: only works when a mail app is set up; most people use Gmail in the
+  // browser, where clicking does nothing. So we also copy the address and say so.
+  const toast = el("div", "toast");
+  toast.setAttribute("role", "status");
+  toast.setAttribute("aria-live", "polite");
+  document.body.appendChild(toast);
+  let toastTimer = 0;
+  const showToast = (html) => {
+    toast.innerHTML = html;
+    toast.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 4500);
+  };
+  const copyText = (text) => {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    const ta = el("textarea");
+    ta.value = text;
+    ta.style.cssText = "position:fixed;opacity:0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } finally { ta.remove(); }
+    return Promise.resolve();
+  };
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="mailto:"]');
+    if (!link) return;
+    const addr = data.profile.email;
+    copyText(addr)
+      .then(() => showToast(`<strong>Email copied:</strong> ${addr}<br><span>Paste it in Gmail, or use the <a href="#contact">contact form</a>.</span>`))
+      .catch(() => showToast(`My email: <strong>${addr}</strong>`));
+  });
+
   observeReveal();
 })();
