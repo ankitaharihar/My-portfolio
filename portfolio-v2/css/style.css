@@ -320,51 +320,63 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 
 /* --------------------------------- About --------------------------------- */
+#about {
+  padding-block: clamp(2.5rem, 4vw, 3.5rem);
+  scroll-margin-top: 72px;
+}
 
 .about-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: clamp(2rem, 4vw, 3.5rem);
-  align-items: center;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
 }
 
-.about-copy {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1.1rem;
+.about-intro {
+  max-width: none;
+  margin: 0 0 1.25rem;
 }
 
-.about-copy p {
+.about-intro .kicker {
+  margin-bottom: 0.55rem;
+}
+
+.about-intro h2 {
+  font-size: clamp(1.8rem, 2.7vw, 2.5rem);
+}
+
+.about-description {
+  display: grid;
+  gap: 1.125rem;
+}
+
+.about-description p {
   margin: 0;
-  font-size: 1.02rem;
+  font-size: 1rem;
   line-height: 1.65;
-}
-
-.about-copy p:last-child {
-  margin-bottom: 0;
 }
 
 .about-panel {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 1.25rem;
+  padding: clamp(1rem, 1.6vw, 1.25rem);
   width: 100%;
-  max-width: 520px;
+  max-width: 500px;
   justify-self: end;
 }
 
 .about-photo {
-  height: 220px;
+  width: min(100%, 210px);
+  aspect-ratio: 3072 / 3585;
+  height: auto;
   border-radius: var(--radius-md);
   overflow: hidden;
-  margin-bottom: 1rem;
+  margin: 0 auto 1rem;
   border: 1px solid var(--border-strong);
-  background: #a9a9ab;
+  background: var(--bg-elevated);
 }
 
-.about-photo picture,
 .about-photo img {
   display: block;
   width: 100%;
@@ -372,8 +384,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .about-photo img {
-  object-fit: contain;
-  object-position: center center;
+  object-fit: cover;
+  object-position: center;
 }
 
 .about-profile {
@@ -392,26 +404,29 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   font-size: 0.9rem;
 }
 
-.about-panel h3 {
+.about-panel-heading {
   font-size: 0.95rem;
   color: var(--text-tertiary);
   font-weight: 500;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.7rem;
   font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 .enjoy-list {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.65rem 1rem;
-  margin-top: 0.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 0.9rem;
 }
 
 .enjoy-list li {
   display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  font-size: 0.94rem;
+  align-items: flex-start;
+  gap: 0.45rem;
+  min-width: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
   color: var(--text-secondary);
 }
 
@@ -422,27 +437,20 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   flex-shrink: 0;
 }
 
-/* Responsive */
-@media (max-width: 1024px) {
+@media (max-width: 700px) {
   .about-grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
   }
 
   .about-panel {
-    order: -1;
     justify-self: center;
-    max-width: 520px;
   }
 }
 
-@media (max-width: 620px) {
+@media (max-width: 360px) {
   .enjoy-list {
     grid-template-columns: 1fr;
-  }
-
-  .about-photo {
-    height: 240px;
   }
 }
 
@@ -676,8 +684,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 /* ================================ Responsive ================================ */
 @media (max-width: 1024px) {
-  .about-grid { grid-template-columns: 1fr; }
-  .about-panel { order: -1; justify-self: center; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .skills-panel.is-active { grid-template-columns: repeat(2, 1fr); }
   .project-card.is-featured { grid-column: span 2; }
@@ -700,7 +706,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
   .hero-grid { grid-template-columns: 1fr; }
   .hero-visual { max-width: 420px; margin-inline: auto; margin-top: 2.5rem; }
-  .about-grid { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; }
   .projects-grid { grid-template-columns: 1fr; }
   .project-card.is-featured { grid-column: span 1; }
@@ -714,7 +719,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .stats-grid { grid-template-columns: 1fr 1fr; }
   .skills-panel.is-active { grid-template-columns: 1fr; }
   .pss-row { grid-template-columns: 1fr; gap: 0.5rem; }
-  .enjoy-list { grid-template-columns: 1fr; }
   .footer-grid { flex-direction: column; }
 }
 
