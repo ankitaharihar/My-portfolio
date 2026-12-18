@@ -3,7 +3,7 @@
 Personal portfolio of **Ankita Harihar**, AI Engineer and backend developer (B.Tech CSE, 2026).
 Plain HTML, CSS and JavaScript: no framework, no build step.
 
-**Live:** _add your Cloudflare Pages link here_
+**Live:** https://ankita-harihar.ankitaharihar81.workers.dev/
 
 ## Highlights
 
@@ -45,5 +45,5 @@ python -m http.server 8000
 
 ## Deploying
 
-Static site, deployed on **Cloudflare Pages**. To update: upload this folder again as a
+Static site, deployed on **Cloudflare Workers** (static assets). To update: upload this folder again as a
 new deployment (Workers & Pages → project → Create deployment).
